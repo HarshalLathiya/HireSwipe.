@@ -1,161 +1,1070 @@
-# HireSwipe — Phase 1
+# 💼 HireSwipe
 
-Responsive swipe-style recruitment platform for employers and job seekers.
+### Efficient Recruitment Processes
 
-## Stack
+> **HireSwipe** is a swipe-style job matching platform that connects **employers** and **job seekers** through a simple, fast, and intuitive recruitment experience.
+
+Instead of scrolling through endless job listings or reviewing large numbers of CVs, HireSwipe lets users browse **one job or candidate at a time**, express interest or reject, and move toward an interview when both sides are interested.
+
+---
+
+## 🌟 Overview
+
+HireSwipe is a **Phase 1 responsive web application** designed to simplify the recruitment process for both sides of the hiring journey.
+
+### 👨‍💼 Employers can
+
+- Create and manage a company profile
+- Post, edit, and delete jobs
+- Browse candidates one at a time
+- Accept or reject candidates
+- Search candidates
+- Invite candidates to specific jobs
+- View job applicants
+- Show interest in applicants
+- Manage interviews
+- Open external video-call links
+- Manage notifications and profile settings
+
+### 👨‍🎓 Job Seekers can
+
+- Create a professional job-seeker profile
+- Upload a profile picture and CV
+- Add qualifications, experience, salary expectations, and preferences
+- Browse jobs one at a time
+- Show interest or reject jobs
+- Apply for jobs
+- Accept or decline employer invitations
+- View interviews
+- Open external video-call links
+- Manage notifications and profile settings
+
+### 🔄 One Account — Two Roles
+
+A single account can have both an **Employer** and **Job Seeker** profile.
+
+Users can switch between their roles without creating separate accounts or signing out.
+
+---
+
+## 🎯 Project Goals
+
+HireSwipe aims to:
+
+- Make recruitment faster and simpler
+- Reduce unnecessary back-and-forth between employers and candidates
+- Provide an intuitive card-based matching experience
+- Help employers discover suitable candidates quickly
+- Help job seekers discover relevant opportunities
+- Create interviews when mutual interest is established
+- Provide a responsive experience across mobile and desktop devices
+
+The product tagline defined in the client requirements is:
+
+> **“Efficient recruitment processes”.**
+
+---
+
+# ✨ Key Features
+
+## 🔐 Authentication & Account Management
+
+- User registration
+- Email and password login
+- Password confirmation
+- Secure password hashing
+- Session-based authentication
+- Sign out
+- Role selection
+- Role switching
+- Test OTP / phone verification flow
+- Clear validation and error messages
+
+---
+
+## 👤 Job Seeker Profile
+
+Job seekers can create a profile containing:
+
+- Name
+- Age
+- Location
+- Nationality
+- Qualification
+- Tickets / certificates
+- Experience
+- Expected salary
+- Employment type
+- Industries
+- Company preferences
+- Profile picture
+- CV
+
+### Profile Validation
+
+The system validates important profile information, including:
+
+- Valid email format
+- Valid phone number
+- Matching passwords
+- Valid age
+- Experience must be **less than age**
+- Required ticket information
+- Image file limits
+- PDF CV validation
+
+---
+
+## 🏢 Employer Profile
+
+Employers can configure their company profile through a step-by-step setup process.
+
+### Employer Setup
+
+1. Company Name
+2. Location
+3. Industry
+4. Position
+5. Employment Type
+6. Salary
+7. Job Detail
+8. Company Logo
+
+Employer location stores:
+
+- Address
+- Latitude
+- Longitude
+
+---
+
+# 💼 Job Management
+
+Employers can create and manage multiple job postings.
+
+### Job Information
+
+Each job can contain:
+
+- Job Title
+- Employment Type
+- Experience Required
+- Expected Salary
+- Job Location
+- Map Location
+- Job Type
+- Workplace Type
+- Job Description
+
+### Job Actions
+
+- ➕ Create Job
+- ✏️ Edit Job
+- 🗑️ Delete Job
+- 👀 View Job Details
+
+Deleted jobs use **soft deletion**, meaning the job is hidden from active listings while its historical information can remain available for existing records.
+
+---
+
+# 🔥 Swipe-Style Matching
+
+HireSwipe provides a simplified matching experience.
+
+### Job Seeker Flow
+
+```text
+View Job
+   │
+   ├── Interested → Continue
+   │
+   └── Reject → Job will not return
+```
+
+### Employer Flow
+
+```text
+View Candidate
+   │
+   ├── Accept → Interest recorded
+   │
+   └── Reject → Candidate will not return
+```
+
+The web implementation provides clearly labelled **Accept** and **Reject** actions. Drag-to-swipe animation is considered an optional enhancement in the requirements.
+
+---
+
+# 🤝 Mutual Interest → Interview
+
+One of the core HireSwipe workflows is mutual matching.
+
+```text
+Employer Interested
+        │
+        ▼
+Candidate Interested
+        │
+        ▼
+   Mutual Interest
+        │
+        ▼
+ Interview Created
+        │
+        ▼
+ External Video Call
+```
+
+An interview can also be created when an employer invites a candidate and the candidate accepts the invitation.
+
+The system generates an external meeting link, such as a Jitsi Meet room URL.
+
+> HireSwipe Phase 1 does **not** provide built-in video calling.
+
+---
+
+# 📩 Applications & Invitations
+
+## Job Seeker — Apply
+
+Job seekers have three main categories:
+
+- **Invited**
+- **Applied**
+- **More Jobs for You**
+
+Users can:
+
+- Apply to jobs
+- Search jobs
+- Accept invitations
+- Decline invitations
+- View previously applied jobs
+- Browse additional jobs
+
+Duplicate applications and invitations are prevented.
+
+---
+
+## Employer — Search
+
+Employers have four search categories:
+
+- **People**
+- **Job**
+- **Invited**
+- **Applied**
+
+### People
+
+Employers can:
+
+- Browse candidates
+- Search candidates by name
+- Invite candidates
+
+### Job
+
+Employers can:
+
+- View their jobs
+- Edit jobs
+- Delete jobs
+
+### Invited
+
+Employers can see invitation status:
+
+- Pending
+- Accepted
+- Declined
+
+### Applied
+
+Employers can:
+
+- View applicants
+- See the job they applied for
+- Show interest in applicants
+
+---
+
+# 📅 Interviews
+
+Both employers and job seekers can access their interview list.
+
+Each interview can show:
+
+- Other person's profile / company
+- Job
+- Interview information
+- External video-call link
+- Join / Open action
+
+If there are no interviews:
+
+```text
+No data found
+```
+
+---
+
+# 🔔 Notifications
+
+HireSwipe includes an in-app notification system.
+
+Users can access notifications through the notification bell.
+
+Notifications can cover events such as:
+
+- New match
+- New invitation
+- New applicant
+- Interview scheduled
+
+Users can also configure notification preferences from their profile.
+
+Notification settings are persisted so they remain after signing out and signing back in.
+
+---
+
+# 👤 Profile & Settings
+
+The Profile section provides access to:
+
+- Edit Profile
+- Notification Settings
+- Update Plan
+- Switch User
+- Sign Out
+
+Users can update:
+
+- Profile picture / company logo
+- Basic profile information
+- Job preferences
+- CV
+- Notification preferences
+
+---
+
+# 💳 Subscription Plans
+
+HireSwipe includes a subscription-plan interface for Phase 1.
+
+### Available Plans
+
+- Monthly
+- Quarterly
+- Yearly
+
+Every new user can receive a **14-day free trial**.
+
+> ⚠️ Phase 1 does **not** process real online payments.
+
+Plan prices are configurable and are subject to final client confirmation.
+
+---
+
+# 🛠️ Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Backend | PHP 8+ |
+| Database | MySQL / MariaDB |
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Server | Apache |
+| Local Environment | XAMPP |
+| Authentication | PHP Sessions |
+| Password Security | `password_hash()` / `password_verify()` |
+| Database Access | PDO Prepared Statements |
+| Video Meetings | External meeting links |
+| Development | Git / GitHub |
+
+The client requirements specifically call for PHP 8+, MySQL/MariaDB, HTML, CSS and JavaScript, with compatibility with a standard local environment such as XAMPP.
+
+---
+
+# 📁 Project Structure
+
+A simplified project structure is:
+
+```text
+HireSwipe/
+│
+├── config/
+│   └── database.php
+│
+├── public/
+│   ├── index.php
+│   ├── login.php
+│   ├── register.php
+│   ├── dashboard.php
+│   │
+│   ├── employer-home.php
+│   ├── post-job.php
+│   ├── edit-job.php
+│   ├── delete-job.php
+│   ├── employer-search.php
+│   │
+│   ├── seeker-home.php
+│   ├── apply.php
+│   │
+│   ├── interview.php
+│   ├── notifications.php
+│   ├── notification-settings.php
+│   ├── profile.php
+│   ├── edit-profile.php
+│   ├── plans.php
+│   └── switch-role.php
+│
+├── uploads/
+│   ├── profiles/
+│   ├── logos/
+│   ├── cvs/
+│   └── tickets/
+│
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── database/
+│   └── hireswipe.sql
+│
+├── README.md
+└── .gitignore
+```
+
+> The exact directory structure may vary slightly depending on the current implementation.
+
+---
+
+# 🚀 Getting Started
+
+## Prerequisites
+
+Make sure the following are installed:
+
+- **XAMPP**
+- Apache
+- MySQL / MariaDB
 - PHP 8+
-- MySQL/MariaDB
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- XAMPP/Apache
+- Git
+- Modern web browser
 
-## Phase 1 implementation order
-1. Database + authentication + role selection
-2. Employer/job-seeker setup
-3. Jobs/candidates + accept/reject
-4. Applications/invitations/search
-5. Interviews/notifications/profile/role switching
-6. Plans, polish, testing and documentation
+---
 
-## Setup
-1. Copy the project into `xampp/htdocs/HireSwipe`.
-2. Start Apache and MySQL in XAMPP.
-3. Create a MySQL database named `hireswipe`.
-4. Import `database/schema.sql`, then `database/reference_data.sql`, then `database/sample_data.sql`.
-5. Configure `config/database.php`.
-6. Open `http://localhost/HireSwipe/public/`.
+## 1️⃣ Clone the Repository
 
-## Security
-Passwords use `password_hash()`/`password_verify()`. Database access uses PDO prepared statements. Secrets must be kept outside version control.
+```bash
+git clone https://github.com/HarshalLathiya/HireSwipe.git
+```
 
-## Phase 1 boundaries
-No online payments, chat, built-in video calling, native mobile app, admin panel, analytics dashboard, Facebook login, or multilingual support.
+Move into the project directory:
 
-## Step 3 — Job Seeker Setup Wizard
+```bash
+cd HireSwipe
+```
 
-Implemented in `public/job-seeker-setup.php` based on the client requirements.
+---
 
-Required steps, in order:
-1. Name
-2. Age
-3. Location (address + map pin + latitude/longitude)
-4. Nationality
-5. Qualification
-6. Tickets (1–5, optional PDF per ticket)
-7. Experience (whole years; must be less than age)
-8. Expected salary
-9. Employment type (Full time / Half time / Casual)
-10. Industries (one or more)
-11. Profile picture (JPG/PNG, square processed, max 1 MB)
-12. CV (PDF, max 5 MB)
+## 2️⃣ Place the Project in XAMPP
 
-The final step stores the profile, selected industries and tickets using prepared PDO statements and sends the user to Job Seeker Home. The CV's original filename and stored path are retained.
+Copy the project into:
 
-## Step 4 — Job Management + Job/Candidate Cards
+```text
+C:\xampp\htdocs\
+```
 
-Implemented:
-- Employer Post Job form with company name read-only from employer profile.
-- Job title, employment type, experience, expected salary, job location, map coordinates, job type, workplace type and description.
-- Job creation success message: `Job created successfully!`
-- Employer job list with Edit and Delete actions.
-- Edit page heading: `Edit Job Details` and update action.
-- Update success message: `Job updated successfully!`
-- Delete confirmation: `Are you sure you want to delete this job?`
-- Soft deletion using `is_deleted` + `deleted_at`; job history remains in the database.
-- Job seeker Home showing one active job at a time.
-- Job seeker Interested / Not Interested actions.
-- Rejected jobs are stored in `job_rejections` and excluded from future cards.
-- Applied jobs are also excluded from Home cards.
-- Employer Home showing one candidate at a time.
-- Candidate Reject is persisted in `candidate_rejections` and excluded from future cards.
-- Employer Accept records employer interest for the selected active job in `interests`.
+For example:
 
-The employer Home includes a small active-job selector because the database interest record is job-specific while one employer can post multiple jobs. This keeps the implementation aligned with the Phase 1 data model without introducing a larger matching system prematurely.
+```text
+C:\xampp\htdocs\HireSwipe
+```
+
+---
+
+## 3️⃣ Start XAMPP
+
+Open the **XAMPP Control Panel** and start:
+
+```text
+Apache
+MySQL
+```
+
+Both services should be running before launching the application.
+
+---
+
+# 🗄️ Database Setup
+
+## 4️⃣ Create the Database
+
+Open:
+
+```text
+http://localhost/phpmyadmin
+```
+
+Create a database, for example:
+
+```text
+hireswipe
+```
+
+---
+
+## 5️⃣ Import the SQL File
+
+Import:
+
+```text
+database/hireswipe.sql
+```
+
+through phpMyAdmin.
+
+The SQL file contains the database structure, reference data and sample data required for testing.
+
+The client requirements explicitly require a database script containing the table structure, reference lists, and sample users, jobs and candidates.
+
+---
+
+# ⚙️ Database Configuration
+
+Update the database configuration according to your local XAMPP environment.
+
+Example:
+
+```php
+$host = 'localhost';
+$dbname = 'hireswipe';
+$username = 'root';
+$password = '';
+```
+
+> Do not commit real production passwords, API keys or secret credentials to Git.
+
+---
+
+# 🌐 Run the Application
+
+After Apache and MySQL are running, open:
+
+```text
+http://localhost/HireSwipe/public/
+```
+
+or the appropriate entry point configured for your local project.
+
+---
+
+# 🧪 Testing the Application
+
+The recommended testing flow is to verify both major user journeys.
+
+## 👨‍💼 Employer Journey
+
+```text
+Register
+   ↓
+Choose Employer
+   ↓
+Complete Company Setup
+   ↓
+Create Job
+   ↓
+Browse Candidates
+   ↓
+Accept / Reject Candidate
+   ↓
+Invite Candidate
+   ↓
+View Applicant
+   ↓
+Mutual Interest / Invitation Accepted
+   ↓
+Interview
+   ↓
+Open Video Link
+```
+
+---
+
+## 👨‍🎓 Job Seeker Journey
+
+```text
+Register
+   ↓
+Choose Job Seeker
+   ↓
+Complete Profile
+   ↓
+Upload Profile Picture + CV
+   ↓
+Browse Jobs
+   ↓
+Accept / Reject
+   ↓
+Apply
+   ↓
+Receive Invitation
+   ↓
+Accept / Decline
+   ↓
+Interview
+   ↓
+Open Video Link
+```
+
+---
+
+# 🔐 Security
+
+HireSwipe follows the core security requirements defined for Phase 1.
+
+### Authentication
+
+Passwords are stored using secure hashing rather than plain text.
+
+```php
+password_hash($password, PASSWORD_DEFAULT);
+```
+
+Password verification uses:
+
+```php
+password_verify($password, $hash);
+```
+
+### Database Security
+
+Database operations use **PDO prepared statements** to reduce SQL injection risks.
+
+### Application Security
+
+The application includes protection considerations for:
+
+- SQL Injection
+- Cross-Site Scripting (XSS)
+- CSRF
+- Unauthorized data access / IDOR
+- Session security
+- Unsafe file uploads
+
+### File Upload Validation
+
+Uploads are validated by:
+
+- File type
+- File size
+- Safe generated file names
+- Server-side validation
+
+Phase 1 requirements specify:
+
+```text
+Profile / Logo → Maximum 1 MB
+CV             → PDF, Maximum 5 MB
+```
 
 
-## Step 5 — Apply, Invitations and Employer Search
 
-Implemented the Phase 1 Step 5 requirements from the client document:
-- Job seeker Apply page with Invited / Applied / More jobs for you tabs.
-- Invitation accept/decline with the required client messages.
-- Job applications with duplicate protection.
-- Paginated job/application/invitation lists (10 per page).
-- Debounced keyword search for jobs and employer applicants/people.
-- Employer Search page with People / Job / Invited / Applied sections.
-- Employer candidate invitation with job selection and duplicate protection.
-- Employer Applied section with Show interest action.
-- Invitation notification record for the job seeker.
-- Updated role navigation to expose Apply and Search.
+---
 
-Run this step after importing the existing database schema. No framework or additional package is required.
+# 📱 Responsive Design
 
-## Step 6 — Interviews and Automatic Matching
+HireSwipe follows a **mobile-first responsive approach**.
 
-Implemented the Phase 1 interview requirements:
-- Interview page for both employer and job seeker roles.
-- Mutual-interest matching: when the employer and job seeker have both shown interest for the same job, an interview is created automatically.
-- Accepted-invitation matching: accepting an employer invitation creates an interview automatically.
-- External Jitsi Meet room URL generated and stored for every interview.
-- Interview records are unique per employer + job seeker + job.
-- Interview page shows the other party, job title, interview source, status and `Join / Open video call`.
-- Interview notifications are created for both sides when an interview is scheduled.
-- Existing duplicate interview records are reused instead of creating another room.
-- Employer Home and Job Seeker Home now expose the Interview navigation item.
+The application is designed to work on:
 
-The client requirements explicitly keep built-in video calling out of Phase 1; HireSwipe therefore stores and opens an external video-call URL.
+```text
+📱 Mobile
+│
+├── ~360px phone width
+│
+├── Tablet
+│
+└── 💻 Laptop / Desktop
+```
 
-## Step 7 — Profile, Notifications, Role Switching and Plans
-- `profile.php` — role-aware profile summary and account actions.
-- `edit-profile.php` — edit employer/job seeker setup fields, industries, tickets, picture and CV.
-- `notifications.php` — role-aware in-app notification list.
-- `notification-settings.php` — persistent notification preferences.
-- `switch-role.php` — switch between employer and job seeker or start the missing profile setup.
-- `plans.php` — Monthly, Quarterly and Yearly plan selection; no payment gateway in Phase 1.
+All major user journeys should remain usable on phone-sized screens as required by the client specification.
 
-The implementation keeps the Phase 1 scope non-overengineered: PHP sessions, PDO/MySQL, vanilla HTML/CSS/JS and existing database tables are used.
+---
 
+# 📋 Phase 1 Scope
 
-## Step 8 — Final QA, Polish and Demo Readiness
+HireSwipe Phase 1 includes:
 
-Completed final integration hardening for the Phase 1 demo:
-- Fixed profile/CV update upload configuration so CV replacement uses the configured 5 MB limit.
-- Fixed uploaded profile pictures, company logos, CVs and ticket PDFs to be stored under `public/uploads`, matching the paths rendered by the web application.
-- Added working demo users, employer profile, job seeker profile, industries, tickets, two sample jobs, notification settings and free-trial subscriptions to `database/sample_data.sql`.
-- Added `docs/USER_GUIDE.md` with setup, demo credentials and the employer/job-seeker acceptance flows.
-- Hardened plan date calculation by computing the subscription end date in PHP before inserting it.
-- Re-ran PHP syntax validation across the application after the final changes.
+- ✅ Account creation
+- ✅ Sign in / Sign out
+- ✅ Employer role
+- ✅ Job seeker role
+- ✅ Role switching
+- ✅ Employer setup
+- ✅ Job seeker setup
+- ✅ Profile picture / company logo
+- ✅ CV upload
+- ✅ Ticket / certificate information
+- ✅ Job creation
+- ✅ Job editing
+- ✅ Job deletion
+- ✅ Job browsing
+- ✅ Candidate browsing
+- ✅ Accept / Reject
+- ✅ Applications
+- ✅ Invitations
+- ✅ Employer search
+- ✅ Candidate matching
+- ✅ Interviews
+- ✅ External video-call links
+- ✅ Notifications
+- ✅ Notification settings
+- ✅ Profile editing
+- ✅ Subscription plan screen
+- ✅ Responsive web experience
 
-### Demo credentials
-- Employer: `employer.demo@hireswipe.test` / `Password@123`
-- Job seeker: `seeker.demo@hireswipe.test` / `Password@123`
+---
 
-### Final run order
-1. Import `database/schema.sql`.
-2. Import `database/reference_data.sql`.
-3. Import `database/sample_data.sql`.
-4. Configure `config/database.php` for the local MySQL instance.
-5. Start Apache and MySQL.
-6. Open `http://localhost/HireSwipe/public/`.
-7. Follow `docs/USER_GUIDE.md` for the two demo journeys.
+# 🚫 Out of Scope
 
+The following are intentionally outside the Phase 1 scope:
 
-## Phase 1 Compliance Completion
+- ❌ Online payment processing
+- ❌ Invoicing
+- ❌ Built-in video calling
+- ❌ Employer ↔ job seeker chat
+- ❌ Facebook login
+- ❌ Non-English languages
+- ❌ Native mobile application
+- ❌ Admin panel
+- ❌ Analytics dashboard
+- ❌ Email/SMS interview reminders
 
-This build includes the Phase 1 phone OTP verification flow. Because the client has not selected an SMS provider yet, local/test mode displays the generated OTP on the verification screen. The production integration point is `public/verify-otp.php`.
+These items are explicitly identified as out of scope or later-phase functionality in the client requirements. 
 
-Company preferences are stored in normalized `company_preferences` and `job_seeker_company_preferences` tables and can be selected from Edit Profile.
+---
 
-### Final acceptance walkthrough
-1. Register a new account.
-2. Verify the displayed test OTP.
-3. Choose Employer or Job Seeker.
-4. Complete the corresponding wizard.
-5. Employer: create a job, open Search → People, select a job, invite a candidate.
-6. Job seeker: Apply → Invited → Accept; verify the interview appears.
-7. Job seeker: Home → Interested; employer: Home → Accept for the same job; verify mutual-match interview.
-8. Verify notifications, profile editing, notification settings persistence, role switching and plans.
-9. Confirm rejected jobs/candidates do not return and duplicate applications/invitations are blocked.
+# 🧭 Development Roadmap
 
-### Phase 1 boundaries
-No real payment gateway, built-in video engine, chat, Facebook login, email/SMS reminder service, calendar scheduling, admin panel, analytics dashboard, AI recommendation, distance ranking, or multilingual layer is included because these are outside Phase 1 or explicitly excluded by the client requirements.
+Phase 1 is organized into six implementation steps:
+
+### Step 1 — Foundation
+
+- Database design
+- Registration
+- Sign in
+- Role selection
+
+### Step 2 — Profile Setup
+
+- Employer setup wizard
+- Job seeker setup wizard
+- File uploads
+- Location / map picker
+
+### Step 3 — Jobs & Candidate Cards
+
+- Post Job
+- Edit Job
+- Delete Job
+- Job cards
+- Candidate cards
+- Accept / Reject
+
+### Step 4 — Applications & Search
+
+- Apply system
+- Invitations
+- Employer Search
+- People
+- Job
+- Invited
+- Applied
+
+### Step 5 — Interviews & Notifications
+
+- Interviews
+- Video-call links
+- Notifications
+- Notification settings
+- Profile editing
+- Role switching
+
+### Step 6 — Plans & Finalization
+
+- Subscription plans
+- UI polish
+- Testing
+- README
+- User guide
+- Demo preparation
+
+The client document defines these as the suggested order of work within **Phase 1**, not as six separate formal project phases.
+
+---
+
+# 🧩 Core Database Entities
+
+The application uses relational data structures for major business entities such as:
+
+```text
+Users
+  │
+  ├── Employer Profile
+  │      └── Jobs
+  │
+  └── Job Seeker Profile
+         ├── Industries
+         ├── Tickets
+         └── Applications
+```
+
+Additional relationships support:
+
+```text
+Jobs
+ ├── Applications
+ ├── Interests
+ ├── Invitations
+ ├── Rejections
+ └── Interviews
+
+Users
+ ├── Notifications
+ ├── Notification Settings
+ └── Subscription
+```
+
+---
+
+# 🔄 Matching Logic
+
+The central matching concept can be summarized as:
+
+```text
+             EMPLOYER
+                │
+                │ Interest
+                ▼
+          Candidate Profile
+                ▲
+                │ Interest
+                │
+             JOB SEEKER
+                │
+                ▼
+        Mutual Interest
+                │
+                ▼
+          INTERVIEW
+                │
+                ▼
+       External Video Call
+```
+
+An accepted employer invitation can also result in an interview.
+
+---
+
+# 🧠 Design Principles
+
+HireSwipe follows a simple implementation philosophy:
+
+### Keep it simple
+
+The application focuses on the actual Phase 1 requirements without unnecessary architecture or infrastructure.
+
+### User-first workflow
+
+Important actions are designed around short, understandable flows.
+
+### Responsive by default
+
+The interface is designed for both mobile and desktop.
+
+### Secure by default
+
+Authentication, database queries, forms, sessions and file uploads are handled with security in mind.
+
+### Maintainable code
+
+The project uses meaningful names, sensible organization and configuration separation.
+
+---
+
+# 🧪 Acceptance Checklist
+
+The Phase 1 client acceptance scenarios include:
+
+- [ ] New user can register and sign in
+- [ ] User can select a role
+- [ ] Employer can complete setup
+- [ ] Employer can upload a logo
+- [ ] Job seeker can complete setup
+- [ ] Job seeker can upload picture and CV
+- [ ] Experience greater than age is rejected
+- [ ] Employer can create a job
+- [ ] Employer can edit a job
+- [ ] Employer can delete a job
+- [ ] Rejected jobs do not return
+- [ ] Rejected candidates do not return
+- [ ] Job seeker can apply
+- [ ] Employer can view applicants
+- [ ] Employer can invite candidates
+- [ ] Job seeker can accept/decline invitations
+- [ ] Mutual interest creates an interview
+- [ ] Accepted invitation creates an interview
+- [ ] Interview contains a video-call link
+- [ ] Notifications are displayed
+- [ ] Notification settings persist
+- [ ] Profile can be updated
+- [ ] CV can be replaced
+- [ ] User can switch roles
+- [ ] User can sign out
+- [ ] Application works on phone-sized screens
+
+---
+
+# 🐛 Troubleshooting
+
+## Apache is not starting
+
+Check whether another application is already using port `80` or `443`.
+
+You can change the Apache port in XAMPP if necessary.
+
+---
+
+## MySQL is not starting
+
+Check whether another MySQL/MariaDB service is already running.
+
+You can also verify the database configuration in the project's configuration file.
+
+---
+
+## Database connection error
+
+Verify:
+
+```text
+Database name
+Username
+Password
+Host
+Port
+```
+
+Typical local XAMPP configuration:
+
+```text
+Host:     localhost
+Database: hireswipe
+User:     root
+Password: empty
+```
+
+---
+
+## Uploaded files are not visible
+
+Check:
+
+- Upload directory exists
+- Directory permissions are correct
+- PHP upload settings are enabled
+- File size is within the configured limit
+- Server-side validation is passing
+
+---
+
+# 📌 Important Development Notes
+
+- Phase 1 uses **English only**.
+- No administrator role is required in Phase 1.
+- One account can contain both employer and job seeker profiles.
+- Deleted jobs are soft-deleted.
+- Location is stored but not used for distance-based ranking in Phase 1.
+- Salary is represented as a single numeric value.
+- Real payment processing is not implemented.
+- Video calling is handled through external meeting links.
+- Facebook login is intentionally excluded.
+
+These constraints follow the assumptions and scope defined in the client requirements. 
+
+---
+
+# 📦 Deliverables
+
+The HireSwipe Phase 1 project is intended to provide:
+
+```text
+✔ Working responsive web application
+✔ Source code
+✔ Git repository
+✔ Database structure + reference data + sample data
+✔ README
+✔ User guide
+✔ Demo journeys
+```
+
+The client requirements specifically request a working web application, Git repository with meaningful commit history, database script, README, user guide with screenshots, and a short demo of the employer and job-seeker journeys.
+
+---
+
+# 👥 User Roles
+
+| Role | Primary Purpose |
+|---|---|
+| 👨‍💼 Employer | Find and recruit suitable candidates |
+| 👨‍🎓 Job Seeker | Find jobs and apply for opportunities |
+| 🔄 Both | Use both profiles from a single account |
+
+> **No administrator role is required for Phase 1.**
+
+---
+
+# 💡 Why HireSwipe?
+
+Traditional recruitment can involve:
+
+```text
+Search → Open Job → Read → Apply → Wait
+```
+
+HireSwipe introduces a simpler interaction:
+
+```text
+Discover → Accept / Reject → Match → Interview
+```
+
+The goal is not to replace the entire recruitment ecosystem, but to make the **initial matching and discovery process faster and easier**.
+
+---
+
+# 📜 License
+
+This project was developed as part of the HireSwipe Phase 1 implementation.
+
+If this repository is being used for a client, academic, or demonstration purpose, follow the applicable project ownership and usage terms.
+
+---
+
+# 🙌 Acknowledgement
+
+Developed as a **Phase 1 responsive web application** based on the provided HireSwipe Client Requirements Document.
+
+### HireSwipe
+
+> **“Efficient recruitment processes”.**
+
+---
+
+## ⭐ If you find this project useful
+
+Consider giving the repository a ⭐ and sharing feedback.
+
+**Built with PHP • MySQL • HTML • CSS • JavaScript**
