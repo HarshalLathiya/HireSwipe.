@@ -1,0 +1,9 @@
+config/local.php
+.env
+.env.*
+/uploads/profiles/*
+/uploads/logos/*
+/uploads/cvs/*
+/uploads/tickets/*
+!.gitkeep
+*.log
