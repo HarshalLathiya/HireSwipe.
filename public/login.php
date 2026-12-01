@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../app/helpers/auth.php';
 require_once __DIR__ . '/../app/helpers/db.php';
+require_once __DIR__ . '/../app/helpers/validation.php';
 
 start_secure_session();
 
